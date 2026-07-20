@@ -1,0 +1,33 @@
+{
+  "nodes": {
+    "Berlin": {
+      "country": "Germany",
+      "type": "city"
+    },
+    "12": {
+      "city": "delhi"
+    },
+    "SmokeCity": {
+      "type": "city"
+    },
+    "SmokeCountry": {
+      "type": "country"
+    },
+    "Allahabad, Prayagraj, Uttar Pradesh, India": {
+      "display_name": "Allahabad, Prayagraj, Uttar Pradesh, India",
+      "name": "Allahabad",
+      "lat": 25.4179803,
+      "lon": 81.7399053,
+      "type": "administrative",
+      "address": null
+    }
+  },
+  "edges": [
+    {
+      "source": "SmokeCity",
+      "target": "SmokeCountry",
+      "label": "located_in",
+      "properties": {}
+    }
+  ]
+}
