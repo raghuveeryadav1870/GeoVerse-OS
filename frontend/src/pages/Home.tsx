@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Bot, BookOpen, CloudSun, Globe2, Network, Satellite } from "lucide-react";
+import { Bot, CloudSun, Globe2, Network, Satellite } from "lucide-react";
 import { useState } from "react";
 import KGPanel from "../components/KG/KGPanel";
 import MapView from "../components/MapView";
@@ -346,10 +346,46 @@ function KnowledgeView() {
   );
 }
 
+function FeaturesView() {
+  return (
+    <div className="h-full overflow-auto p-4">
+      <div className="mx-auto max-w-6xl space-y-4">
+        <div className="glass-panel rounded-2xl border border-white/10 p-5">
+          <p className="text-sm uppercase tracking-[0.3em] text-cyan-300">Feature suite</p>
+          <h2 className="mt-2 text-2xl font-semibold text-white">Maps & GIS capabilities</h2>
+          <p className="mt-2 max-w-3xl text-sm text-slate-400">
+            GeoVerse now highlights advanced spatial workflows for visualization, comparison, measurement, and data exchange.
+          </p>
+        </div>
+
+        <div className="grid gap-4 lg:grid-cols-2">
+          {featureSections.map((section) => (
+            <motion.div key={section.title} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="glass-panel rounded-2xl border border-white/10 p-5">
+              <div>
+                <h3 className="text-lg font-semibold text-white">{section.title}</h3>
+                <p className="mt-1 text-sm text-slate-400">{section.description}</p>
+              </div>
+
+              <div className="mt-4 flex flex-wrap gap-2">
+                {section.items.map((item) => (
+                  <span key={item} className="rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1 text-sm text-cyan-100">
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function ViewContent({ activeView, onViewChange }: { activeView: GeoView; onViewChange: (view: GeoView) => void }) {
   if (activeView === "dashboard") return <DashboardView onViewChange={onViewChange} />;
   if (activeView === "chat") return <ChatView />;
   if (activeView === "knowledge") return <KnowledgeView />;
+  if (activeView === "features") return <FeaturesView />;
   return <SnapshotView />;
 }
 

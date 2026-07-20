@@ -1,6 +1,7 @@
 import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import Settings from "./pages/Settings";
 import { MapProvider } from "./context/MapContext";
 import { LayerProvider } from "./context/LayerContext";
 import { AuthProvider, useAuth } from "./context/AuthContext";
@@ -12,6 +13,11 @@ function ProtectedHome() {
   return token ? <Home /> : <Navigate to="/login" replace />;
 }
 
+function ProtectedSettings() {
+  const { token } = useAuth();
+  return token ? <Settings /> : <Navigate to="/login" replace />;
+}
+
 function App() {
   return (
     <BrowserRouter>
@@ -21,6 +27,7 @@ function App() {
           <MapProvider>
             <Routes>
               <Route path="/" element={<ProtectedHome />} />
+              <Route path="/settings" element={<ProtectedSettings />} />
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
               <Route path="*" element={<Navigate to="/" replace />} />

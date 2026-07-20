@@ -1,8 +1,9 @@
-import { Bell, LogOut, User } from "lucide-react";
+import { Bell, LogOut, Settings2, User } from "lucide-react";
 import SearchBar from "../components/Search/SearchBar";
 import { useState } from "react";
 import AuthForm from "../components/Auth/AuthForm";
 import { useAuth } from "../context/AuthContext";
+import { Link } from "react-router-dom";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -17,6 +18,9 @@ export default function Navbar() {
       </div>
 
       <div className="relative flex items-center gap-3 text-white">
+        <Link to="/settings" className="rounded-lg p-2 text-slate-300 hover:bg-white/10 hover:text-white" aria-label="Settings">
+          <Settings2 size={19} />
+        </Link>
         <button className="rounded-lg p-2 text-slate-300 hover:bg-white/10 hover:text-white" aria-label="Notifications"><Bell size={19} /></button>
         <button className="rounded-lg p-2 text-slate-300 hover:bg-white/10 hover:text-white" onClick={() => setOpen((value) => !value)} aria-label="Account">
           <User size={19} />
